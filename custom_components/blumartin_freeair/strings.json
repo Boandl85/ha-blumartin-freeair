@@ -1,0 +1,192 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "bluMartin freeAir",
+        "description": "Serial number and password are on the type plate and in the FreeAir USB app. In local mode the unit sends its data straight to Home Assistant instead of freeair-connect.de; set the server address in the FreeAir USB app to this Home Assistant.",
+        "data": {
+          "serial_no": "Serial number",
+          "password": "Password",
+          "local": "Local mode (no cloud)",
+          "port": "Port of the local server"
+        },
+        "data_description": {
+          "port": "Only change this behind a reverse proxy; the unit always sends to port 80."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter password",
+        "description": "freeair-connect.de rejected the password of freeAir {serial_no}.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Serial number or password is wrong.",
+      "cannot_connect": "freeair-connect.de cannot be reached or sent no data.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This unit is already set up.",
+      "reauth_successful": "Password updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connection",
+        "description": "Local mode: the unit must send to this Home Assistant (FreeAir USB app). Port 80 must be free.",
+        "data": {
+          "local": "Local mode (no cloud)",
+          "port": "Port of the local server"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temp_outdoor": {
+        "name": "Outdoor temperature"
+      },
+      "temp_supply": {
+        "name": "Supply air temperature"
+      },
+      "temp_extract": {
+        "name": "Extract air temperature"
+      },
+      "temp_exhaust": {
+        "name": "Exhaust air temperature"
+      },
+      "temp_virt_sup_exit": {
+        "name": "Supply exit temperature (calculated)"
+      },
+      "humidity_outdoor_rel": {
+        "name": "Outdoor humidity"
+      },
+      "humidity_extract_rel": {
+        "name": "Extract air humidity"
+      },
+      "co2_extract": {
+        "name": "CO2"
+      },
+      "air_pressure": {
+        "name": "Air pressure"
+      },
+      "air_flow": {
+        "name": "Air flow"
+      },
+      "air_flow_avg": {
+        "name": "Air flow (average)"
+      },
+      "fan_speed": {
+        "name": "Fan stage"
+      },
+      "fan_speed_supply": {
+        "name": "Supply fan speed"
+      },
+      "fan_speed_extract": {
+        "name": "Extract fan speed"
+      },
+      "heat_recovery": {
+        "name": "Heat recovery"
+      },
+      "energy_savings": {
+        "name": "Energy savings"
+      },
+      "operation_mode": {
+        "name": "Operation mode",
+        "state": {
+          "comfort": "Comfort",
+          "sleep": "Sleep",
+          "turbo": "Turbo",
+          "turbo_cool": "Turbo cool",
+          "service": "Service",
+          "test": "Test",
+          "manufacturer": "Manufacturer"
+        }
+      },
+      "control_auto": {
+        "name": "Automatic control",
+        "state": {
+          "min_ventilation": "Minimum ventilation",
+          "humidity_reduction_rel": "Humidity reduction (relative)",
+          "humidity_reduction_abs": "Humidity reduction (absolute)",
+          "active_cooling": "Active cooling",
+          "co2_reduction": "CO2 reduction",
+          "water_insertion": "Water insertion",
+          "outdoor_temp_lt_22_degc": "Outdoor below -22 °C",
+          "humidity_input": "Humidity input"
+        }
+      },
+      "filter_status_supply": {
+        "name": "Supply filter wear"
+      },
+      "filter_status_extract": {
+        "name": "Extract filter wear"
+      },
+      "filter_hours": {
+        "name": "Filter operating hours"
+      },
+      "operating_hours": {
+        "name": "Operating hours"
+      },
+      "rssi": {
+        "name": "Wi-Fi signal"
+      },
+      "last_update": {
+        "name": "Last update"
+      },
+      "error_state": {
+        "name": "Error code"
+      }
+    },
+    "binary_sensor": {
+      "filter_supply_full": {
+        "name": "Supply filter full"
+      },
+      "filter_extract_full": {
+        "name": "Extract filter full"
+      },
+      "has_error": {
+        "name": "Error"
+      },
+      "summer_cooling": {
+        "name": "Summer cooling"
+      },
+      "humidity_reduction_mode": {
+        "name": "Humidity reduction"
+      },
+      "deicing": {
+        "name": "Defrosting"
+      },
+      "fan_lim_2nd_room": {
+        "name": "Second room fan limit"
+      },
+      "b_2nd_room_only_20": {
+        "name": "Second room only 20 %"
+      }
+    },
+    "number": {
+      "comfort_level": {
+        "name": "Comfort level"
+      }
+    },
+    "select": {
+      "operation_mode_select": {
+        "name": "Operation mode",
+        "state": {
+          "comfort": "Comfort",
+          "sleep": "Sleep",
+          "turbo": "Turbo",
+          "turbo_cool": "Turbo cool"
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh now"
+      }
+    }
+  }
+}

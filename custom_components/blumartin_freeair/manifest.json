@@ -1,0 +1,13 @@
+{
+  "domain": "blumartin_freeair",
+  "name": "bluMartin freeAir",
+  "codeowners": ["@Boandl85"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Boandl85/ha-blumartin-freeair",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Boandl85/ha-blumartin-freeair/issues",
+  "requirements": ["py3rijndael==0.3.3"],
+  "version": "0.1.0"
+}

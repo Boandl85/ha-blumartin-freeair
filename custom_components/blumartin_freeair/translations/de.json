@@ -1,0 +1,192 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "bluMartin freeAir",
+        "description": "Seriennummer und Passwort stehen auf dem Typenschild und in der FreeAir-USB-App. Im lokalen Modus schickt das Gerät seine Daten direkt an Home Assistant statt an freeair-connect.de; dazu in der FreeAir-USB-App die Server-Adresse auf dieses Home Assistant stellen.",
+        "data": {
+          "serial_no": "Seriennummer",
+          "password": "Passwort",
+          "local": "Lokaler Modus (ohne Cloud)",
+          "port": "Port des lokalen Servers"
+        },
+        "data_description": {
+          "port": "Nur hinter einem Reverse-Proxy ändern; das Gerät sendet immer an Port 80."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Passwort neu eingeben",
+        "description": "freeair-connect.de hat das Passwort von freeAir {serial_no} abgelehnt.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Seriennummer oder Passwort ist falsch.",
+      "cannot_connect": "freeair-connect.de ist nicht erreichbar oder hat keine Daten geschickt.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits eingerichtet.",
+      "reauth_successful": "Passwort aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Verbindung",
+        "description": "Lokaler Modus: Das Gerät muss an dieses Home Assistant senden (FreeAir-USB-App). Port 80 muss frei sein.",
+        "data": {
+          "local": "Lokaler Modus (ohne Cloud)",
+          "port": "Port des lokalen Servers"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temp_outdoor": {
+        "name": "Außentemperatur"
+      },
+      "temp_supply": {
+        "name": "Zulufttemperatur"
+      },
+      "temp_extract": {
+        "name": "Ablufttemperatur"
+      },
+      "temp_exhaust": {
+        "name": "Fortlufttemperatur"
+      },
+      "temp_virt_sup_exit": {
+        "name": "Zuluft-Austrittstemperatur (berechnet)"
+      },
+      "humidity_outdoor_rel": {
+        "name": "Außenluftfeuchte"
+      },
+      "humidity_extract_rel": {
+        "name": "Abluftfeuchte"
+      },
+      "co2_extract": {
+        "name": "CO2"
+      },
+      "air_pressure": {
+        "name": "Luftdruck"
+      },
+      "air_flow": {
+        "name": "Luftmenge"
+      },
+      "air_flow_avg": {
+        "name": "Luftmenge (Mittel)"
+      },
+      "fan_speed": {
+        "name": "Lüfterstufe"
+      },
+      "fan_speed_supply": {
+        "name": "Drehzahl Zuluftlüfter"
+      },
+      "fan_speed_extract": {
+        "name": "Drehzahl Abluftlüfter"
+      },
+      "heat_recovery": {
+        "name": "Wärmerückgewinnung"
+      },
+      "energy_savings": {
+        "name": "Energieeinsparung"
+      },
+      "operation_mode": {
+        "name": "Betriebsart",
+        "state": {
+          "comfort": "Komfort",
+          "sleep": "Schlafen",
+          "turbo": "Turbo",
+          "turbo_cool": "Turbo-Kühlen",
+          "service": "Service",
+          "test": "Test",
+          "manufacturer": "Hersteller"
+        }
+      },
+      "control_auto": {
+        "name": "Automatik-Regelung",
+        "state": {
+          "min_ventilation": "Mindestlüftung",
+          "humidity_reduction_rel": "Entfeuchtung (relativ)",
+          "humidity_reduction_abs": "Entfeuchtung (absolut)",
+          "active_cooling": "Aktive Kühlung",
+          "co2_reduction": "CO2-Reduktion",
+          "water_insertion": "Wassereintrag",
+          "outdoor_temp_lt_22_degc": "Außen unter -22 °C",
+          "humidity_input": "Feuchteeintrag"
+        }
+      },
+      "filter_status_supply": {
+        "name": "Verschmutzung Zuluftfilter"
+      },
+      "filter_status_extract": {
+        "name": "Verschmutzung Abluftfilter"
+      },
+      "filter_hours": {
+        "name": "Filter-Betriebsstunden"
+      },
+      "operating_hours": {
+        "name": "Betriebsstunden"
+      },
+      "rssi": {
+        "name": "WLAN-Signal"
+      },
+      "last_update": {
+        "name": "Letzte Aktualisierung"
+      },
+      "error_state": {
+        "name": "Fehlercode"
+      }
+    },
+    "binary_sensor": {
+      "filter_supply_full": {
+        "name": "Zuluftfilter voll"
+      },
+      "filter_extract_full": {
+        "name": "Abluftfilter voll"
+      },
+      "has_error": {
+        "name": "Störung"
+      },
+      "summer_cooling": {
+        "name": "Sommerkühlung"
+      },
+      "humidity_reduction_mode": {
+        "name": "Entfeuchtung"
+      },
+      "deicing": {
+        "name": "Enteisung"
+      },
+      "fan_lim_2nd_room": {
+        "name": "Lüfterbegrenzung Zweitraum"
+      },
+      "b_2nd_room_only_20": {
+        "name": "Zweitraum nur 20 %"
+      }
+    },
+    "number": {
+      "comfort_level": {
+        "name": "Komfortstufe"
+      }
+    },
+    "select": {
+      "operation_mode_select": {
+        "name": "Betriebsart",
+        "state": {
+          "comfort": "Komfort",
+          "sleep": "Schlafen",
+          "turbo": "Turbo",
+          "turbo_cool": "Turbo-Kühlen"
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Jetzt aktualisieren"
+      }
+    }
+  }
+}
