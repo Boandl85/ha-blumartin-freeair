@@ -131,7 +131,8 @@ async def test_local_push(hass: HomeAssistant, socket_enabled) -> None:
     assert hass.states.get(entity_id).state == "unavailable"
 
     server = hass.data[DATA_SERVER]
-    port = server._runner.addresses[0][1]
+    # port 0 binds a random port per interface; use the IPv4 one
+    port = next(a[1] for a in server._runner.addresses if len(a) == 2)
     # id format of the device: <x>x<x>x<serial>y<firmware>
     device_id = f"1x2x{SERIAL}y2x22x0"
     payload = (
